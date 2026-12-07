@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { notFound } from 'next/navigation';
 import { dictionaries } from '@/content/dictionaries';
 import { isLocale, locales, siteUrl } from '@/lib/config';
@@ -25,5 +26,5 @@ export async function generateMetadata({params}: {params: Promise<{locale:string
 export default async function LocaleLayout({children,params}:{children:React.ReactNode;params:Promise<{locale:string}>}) {
   const {locale}=await params;
   if (!isLocale(locale)) notFound();
-  return <html data-scroll-behavior="smooth" lang={locale==='pt'?'pt-BR':locale}><body>{children}</body></html>;
+  return <html data-scroll-behavior="smooth" lang={locale==='pt'?'pt-BR':locale}><body>{children}<Analytics /></body></html>;
 }
