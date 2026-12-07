@@ -1,0 +1,9 @@
+qa/
+test-results/
+playwright-report/
+tests/
+scripts/
+*.zip
+AGENTS.md
+CLAUDE.md
+.pnpm-store/
